@@ -6,6 +6,8 @@
 
 可独立使用，也可以配合 [code-review-perf](https://github.com/wqliceman/code-review-perf)。两个技能通过需求编号、验收场景和证据交接，无需共享聊天记录或个人记忆。
 
+[安装](#安装) · [验证安装](#验证安装) · [升级和回退](#升级和回退) · [日常使用](#日常使用) · [双技能配合](#与-code-review-perf-怎么配合)
+
 ## 三条原则
 
 | 原则 | 实际决定什么 |
@@ -18,17 +20,138 @@
 
 ## 安装
 
-在 Codex 中粘贴下方请求。只需要产品分析时，保留第一项即可。两个仓库各自维护版本。
+**新电脑推荐直接用 Codex 安装。** 两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
+
+| 使用场景 | 安装方法 |
+| --- | --- |
+| 直接把提示词发给同事 | [在 Codex 中安装](#在-codex-中安装) |
+| 已有 Node.js 和 Git | [用 npx 安装](#用-npx-安装) |
+| Windows 电脑，无需 Node.js 或 Git | [PowerShell 在线安装](#powershell-在线安装) |
+| macOS 或 Linux，已有 Git | [用 Git 安装](#用-git-安装) |
+| 内网或离线电脑 | [下载离线包](#下载离线包) |
+| 只想在某个项目启用 | [手动复制](#手动复制) |
+
+### 在 Codex 中安装
+
+复制下面整段到新电脑的 Codex 对话框。只装一个时，保留对应的链接。
 
 ```text
-使用 $skill-installer 安装以下两个用户级技能，按链接固定版本。
-先检查已有同名技能，已安装的保留并报告版本，不要重复安装或覆盖本地改动。
+使用 $skill-installer 从下面的 GitHub 链接安装用户级技能，按链接固定版本。
+先检查用户目录和当前项目，已有同名技能就跳过并报告版本，不覆盖个人修改。
+安装完整目录，完成后核对技能名称、版本、路径和加载状态，不修改业务项目。
 
 https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements
 https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf
 ```
 
-在新对话中输入 `$product-requirements`，应看到“产品需求分析与研发决策”。如尚未刷新，重新打开 Codex。第一次可以直接试下面的例子。
+### 用 npx 安装
+
+适合首次安装。在终端运行需要的那一行，两行都执行就装齐。命令使用 [Skills CLI](https://github.com/vercel-labs/skills)，`-g` 安装到当前用户，`-a codex` 指定 Codex，`-y` 自动确认。**已有同名目录或个人修改时请跳过该行。** Windows 若限制 `npx.ps1`，可将行首改成 `npx.cmd`。
+
+```sh
+npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf -g -a codex -y
+```
+
+### PowerShell 在线安装
+
+在 Windows PowerShell 5.1 或 PowerShell 7 中粘贴整段。按固定版本从本页列出的两个公开仓库下载 ZIP，校验通过后调用各自的安装脚本。已存在的用户级目录会跳过。只装一个时，删除另一个技能的 `@{ Name = ... }` 行。
+
+```powershell
+$packages = @(
+    @{ Name = 'product-requirements'; Tag = 'v1.1.0'; SHA256 = '851c34cf931b838e361a175d6e29d70ee06224cc5d73785e63adfb831d740c24' }
+    @{ Name = 'code-review-perf'; Tag = 'v1.0.1'; SHA256 = '2f1926de61d47d345255b12e2472d113becf6714f3b6f3414911a3a0b7b9dded' }
+)
+$work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+$codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME\.codex" }
+foreach ($pkg in $packages) {
+    $name = $pkg.Name
+    $tag = $pkg.Tag
+    if ((Test-Path -LiteralPath "$HOME\.agents\skills\$name") -or (Test-Path -LiteralPath "$codexDir\skills\$name")) {
+        Write-Output "已有 $name，跳过"
+        continue
+    }
+    $zip = "$work\$name-$tag.zip"
+    $url = "https://github.com/wqliceman/$name/releases/download/$tag/$name-$tag.zip"
+    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $zip -ErrorAction Stop
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $pkg.SHA256) { throw "$name 校验失败" }
+    Expand-Archive -LiteralPath $zip -DestinationPath "$work\$name" -ErrorAction Stop
+    & "$work\$name\install.ps1"
+}
+```
+
+### 用 Git 安装
+
+在 macOS 或 Linux 的 Bash、Zsh 中粘贴整段。只装一个时，在 `for item in` 后保留对应的 `名称:版本`。脚本检出指定标签，只复制技能目录，跳过已有入口。
+
+```sh
+(
+  set -eu
+  dest="$HOME/.agents/skills"
+  tmp=$(mktemp -d)
+  for item in product-requirements:v1.1.0 code-review-perf:v1.0.1; do
+    name=${item%:*}
+    tag=${item#*:}
+    if [ -e "$dest/$name" ] || [ -L "$dest/$name" ] || [ -e "${CODEX_HOME:-$HOME/.codex}/skills/$name" ]; then
+      echo "已有 $name，跳过"
+      continue
+    fi
+    git clone --quiet --depth 1 --branch "$tag" "https://github.com/wqliceman/$name.git" "$tmp/$name"
+    test -f "$tmp/$name/skills/$name/SKILL.md"
+    mkdir -p "$dest"
+    cp -R "$tmp/$name/skills/$name" "$dest/"
+    echo "已安装 $name $tag"
+  done
+)
+```
+
+### 下载离线包
+
+在能访问 GitHub 的电脑上按行下载，再把每行的两个文件放在各自的文件夹内带到目标电脑。**两个校验文件都叫 `SHA256SUMS`，请分开保存。**
+
+| 技能 | 发行包 | 校验文件 |
+| --- | --- | --- |
+| 需求分析 | [product-requirements-v1.1.0.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/SHA256SUMS) |
+| 代码评审 | [code-review-perf-v1.0.1.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.1/code-review-perf-v1.0.1.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.1/SHA256SUMS) |
+
+在 Windows 上进入对应文件夹，运行以下命令。每个文件夹内只放一个发行包和它的校验文件。升级时将最后一行改为 `& "$folder\install.ps1" -Update`。
+
+```powershell
+$zip = @(Get-ChildItem -File -Filter '*.zip')
+if ($zip.Count -ne 1) { throw '请在只含一个发行包的文件夹内运行' }
+$zip = $zip[0]
+$line = Get-Content -LiteralPath .\SHA256SUMS | Where-Object { $_.EndsWith("  $($zip.Name)") }
+if (!$line -or (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash -ne ($line -split '\s+')[0]) {
+    throw '校验失败，请检查技能名和版本'
+}
+$folder = Join-Path $PWD $zip.BaseName
+if (Test-Path -LiteralPath $folder) { throw '解压目录已存在，请使用新目录' }
+Expand-Archive -LiteralPath $zip.FullName -DestinationPath $folder -ErrorAction Stop
+& "$folder\install.ps1"
+```
+
+### 手动复制
+
+如果电脑不允许运行安装脚本，解压后把 `skills/` 下的整个技能文件夹复制到下表中的一个位置。保留内部的 `SKILL.md`、`agents/`、`references/` 等文件。不要把整个仓库放进扫描目录。
+
+| 范围 | 放置技能文件夹的位置 |
+| --- | --- |
+| Windows 当前用户 | `%USERPROFILE%\.agents\skills` |
+| macOS / Linux 当前用户 | `~/.agents/skills/` |
+| 仅当前项目 | `<项目根目录>/.agents/skills/` |
+
+例如用户级安装后的入口应是 `~/.agents/skills/product-requirements/SKILL.md` 或 `~/.agents/skills/code-review-perf/SKILL.md`。已有同名文件夹时先移出扫描目录备份。无需复制其他电脑的登录信息或整个 Codex 配置。详见 [Codex 技能目录说明](https://developers.openai.com/codex/skills/)。
+
+## 验证安装
+
+打开新对话输入 `$`，确认每个已装技能只出现一次。也可以直接粘贴下面的请求。列表未刷新时重新打开 Codex。
+
+```text
+只读检查 product-requirements 和 code-review-perf 的实际加载路径、是否重复和 SKILL.md 中的 metadata.version。
+期望版本分别为 1.1.0 和 1.0.1。只装了一个就只核对该项，不安装、不更新、不修改文件。
+```
+
+第一次使用可以试试下面的例子。
 
 ```text
 $product-requirements 操作员说断线后要把温度清零。现在接口保留原读数、
@@ -56,8 +179,6 @@ $product-requirements 只读评估下版范围。R-12 已要求升级失败后�
 ```
 
 先核实 R-12 的后果与已有保护。把批量导入列为独立候选，缺数时不填默认分。若要交给测试，使用[验收场景映射](skills/product-requirements/assets/requirements.md)保留原编号和反例。仅需快评时无需走完全部步骤。
-
-**从 v1.0.0 升级**　已安装的同事用本版离线包完成校验和解压，在解压目录执行 `.\install.ps1 -Update` 即可。配套的 `code-review-perf` 无需重装。原有调用方式、需求编号、竞品取证和长稳原则继续适用。
 
 ## 日常使用
 
@@ -105,24 +226,15 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 
 评审发现失败时保留 R6，沿原号记录偏差。需要放宽规则时，另行说明产品代价和批准状态。
 
-## Windows 离线安装
+## 升级和回退
 
-从[发行页](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0)下载 ZIP 和同版本的 `SHA256SUMS`。进入下载目录后运行以下命令。已有解压目录时换一个空目录。
+已安装 v1.0.0 的电脑先核对个人修改。按[离线包说明](#下载离线包)校验目标版本并解压，在解压目录执行以下命令。只升级本技能时无需重新安装 `code-review-perf`。
 
 ```powershell
-$zip = 'product-requirements-v1.1.0.zip'
-$line = Get-Content -LiteralPath .\SHA256SUMS | Where-Object { $_.EndsWith("  $zip") }
-if (!$line -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne ($line -split '\s+')[0]) {
-    throw '校验失败，请检查下载的文件和版本。'
-}
-Expand-Archive -LiteralPath $zip -DestinationPath .\product-requirements-v1.1.0
-Set-Location .\product-requirements-v1.1.0
-.\install.ps1
+.\install.ps1 -Update
 ```
 
-[安装脚本](install.ps1)只处理此技能，不联网。首次安装到 `~/.agents/skills/product-requirements`。遇到已有入口会停止。确认升级或回退时在目标版本解压目录内运行 `.\install.ps1 -Update`，脚本沿用原位置并把旧版存入相应的 `skill-backups`。支持识别 `$CODEX_HOME/skills`，默认是 `~/.codex/skills`。发现两个同名入口时先核实本地差异。
-
-其他平台或无法运行脚本时，可将整个 [skills/product-requirements](skills/product-requirements/) 复制到用户目录 `~/.agents/skills/`，或复制到项目根目录的 `.agents/skills/`。二选一。卸载时将该文件夹移至扫描目录之外。离线包只包含本技能，搭档可从[单独的发行页](https://github.com/wqliceman/code-review-perf/releases/tag/v1.0.1)获取。
+[安装脚本](install.ps1) 首次安装到 `~/.agents/skills/product-requirements`，升级时也识别 `$CODEX_HOME/skills`（默认 `~/.codex/skills`）。它会把原目录移入对应的 `skill-backups`，再整目录替换。脚本只更新用户级普通目录，项目安装或链接目录请按原方式维护。需要回退时，使用旧版解压目录执行同一命令，或将当前技能移出扫描目录后把备份恢复到原位置。
 
 ## 维护与复验
 
