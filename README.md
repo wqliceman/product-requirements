@@ -1,6 +1,6 @@
 # product-requirements
 
-**产品需求分析与研发决策** · 中文 Codex Skill · [v1.0.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.0.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.0.0/product-requirements-v1.0.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
+**产品需求分析与研发决策** · 中文 Codex Skill · [v1.1.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
 
 客户说“断线后把温度显示成零”，产品团队真正要解决的，可能是值班人员把过期读数当成了当前值。这个技能帮助团队查清现场问题，核实已有能力和竞品做法，决定哪些值得进入标准产品，再把决定写成研发、测试和运维能共同验收的场景。
 
@@ -24,7 +24,7 @@
 使用 $skill-installer 安装以下两个用户级技能，按链接固定版本。
 先检查已有同名技能，已安装的保留并报告版本，不要重复安装或覆盖本地改动。
 
-https://github.com/wqliceman/product-requirements/tree/v1.0.0/skills/product-requirements
+https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements
 https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf
 ```
 
@@ -37,6 +37,27 @@ $product-requirements 操作员说断线后要把温度清零。现在接口保�
 ```
 
 预期先识别旧值误读风险，区分真实零值、失效、连接恢复与数据恢复。见[完整示范](skills/product-requirements/references/example.md)。
+
+## v1.1.0 · 让专项技能参与具体决定
+
+**单装就能用。** 本版提供 [11 种专项协作方法](skills/product-requirements/references/collaboration.md)。主技能按问题读取当前环境可用的专项指引，没有配套技能时使用内置方法。没有后台调度器，也无需额外安装整套技能。对同一需求只交付一份结论。
+
+| 你要解决的问题 | 按需使用的能力 |
+| --- | --- |
+| 客户是否真的需要，怎样验证 | 需求探索、用户研究、试验设计 |
+| 现有能力能否解决，同类产品怎样处理 | 源码反推、竞品拆解 |
+| 先做哪项，哪些留到以后 | 需求优先级、产品战略 |
+| 怎样交付、验收、复评 | 操作流程、故事拆分、规格提取、代码评审 |
+
+```text
+$product-requirements 只读评估下版范围。R-12 已要求升级失败后原配置可用，
+现在有一例疑似丢失。另有 60 位用户希望批量导入，尚无投入和收益估算。
+请结合已有证据和可用专项技能，给出优先级、还需验证什么、哪种证据会改变排序。
+```
+
+先核实 R-12 的后果与已有保护。把批量导入列为独立候选，缺数时不填默认分。若要交给测试，使用[验收场景映射](skills/product-requirements/assets/requirements.md)保留原编号和反例。仅需快评时无需走完全部步骤。
+
+**从 v1.0.0 升级**　已安装的同事用本版离线包完成校验和解压，在解压目录执行 `.\install.ps1 -Update` 即可。配套的 `code-review-perf` 无需重装。原有调用方式、需求编号、竞品取证和长稳原则继续适用。
 
 ## 日常使用
 
@@ -86,16 +107,16 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 
 ## Windows 离线安装
 
-从[发行页](https://github.com/wqliceman/product-requirements/releases/tag/v1.0.0)下载 ZIP 和同版本的 `SHA256SUMS`。进入下载目录后运行以下命令。已有解压目录时换一个空目录。
+从[发行页](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0)下载 ZIP 和同版本的 `SHA256SUMS`。进入下载目录后运行以下命令。已有解压目录时换一个空目录。
 
 ```powershell
-$zip = 'product-requirements-v1.0.0.zip'
+$zip = 'product-requirements-v1.1.0.zip'
 $line = Get-Content -LiteralPath .\SHA256SUMS | Where-Object { $_.EndsWith("  $zip") }
 if (!$line -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne ($line -split '\s+')[0]) {
     throw '校验失败，请检查下载的文件和版本。'
 }
-Expand-Archive -LiteralPath $zip -DestinationPath .\product-requirements-v1.0.0
-Set-Location .\product-requirements-v1.0.0
+Expand-Archive -LiteralPath $zip -DestinationPath .\product-requirements-v1.1.0
+Set-Location .\product-requirements-v1.1.0
 .\install.ps1
 ```
 
@@ -107,6 +128,6 @@ Set-Location .\product-requirements-v1.0.0
 
 - [竞品对照与取舍](skills/product-requirements/references/decisions.md) · [长稳与存量兼容](skills/product-requirements/references/operations.md)
 - [需求与验收模板](skills/product-requirements/assets/requirements.md) · [评审交接单](skills/product-requirements/assets/review-handoff.md)
-- [12 个行为场景](skills/product-requirements/evals/requirements-scenarios.json)可用于版本复验。在独立对话中只给技能和 prompt，再用 check 评估结果。场景清单本身不代表测试通过。
+- [20 个行为场景](skills/product-requirements/evals/requirements-scenarios.json)可用于版本复验。在独立对话中只给技能和 prompt，再用 check 评估结果。场景清单本身不代表测试通过。
 
 团队复盘时同时记录技能版本、产品提交号和验证环境。默认只分析，明确要求才写文件或实施。没有外部资料时标注未核实，未授权时不连接真实设备。

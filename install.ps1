@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $name = 'product-requirements'
 $source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "skills/$name")).Path
-foreach ($item in 'SKILL.md','agents/openai.yaml','references/decisions.md','references/operations.md','references/example.md','references/comparison.md','assets/requirements.md','assets/review-handoff.md','evals/requirements-scenarios.json') {
+foreach ($item in 'SKILL.md','agents/openai.yaml','references/collaboration.md','references/decisions.md','references/operations.md','references/example.md','references/comparison.md','assets/requirements.md','assets/review-handoff.md','evals/requirements-scenarios.json') {
     if (!(Test-Path -LiteralPath (Join-Path $source $item) -PathType Leaf)) { throw "文件不完整，请重新解压完整的发行包。缺少 $item" }
 }
 if (!(Select-String -LiteralPath "$source/SKILL.md" -Pattern '^name: product-requirements$' -Quiet)) {
