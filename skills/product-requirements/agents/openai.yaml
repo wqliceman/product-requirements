@@ -1,0 +1,4 @@
+interface:
+  display_name: "product-requirements · 产品需求分析与研发决策"
+  short_description: "抓大放小，结合现场和竞品证据判断产品价值，定义长稳验收并衔接代码评审"
+  default_prompt: "使用 $product-requirements 只读分析这项需求，核实现状与同类产品做法，比较实际收益、长稳风险和维护成本，给出最小方案、验收与暂缓条件。"
