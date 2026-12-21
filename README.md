@@ -1,6 +1,6 @@
 # product-requirements
 
-**产品需求分析与研发决策** · 中文 Codex Skill · 当前源码 v1.1.3 · [已发布 v1.1.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
+**产品需求分析与研发决策** · 中文 Codex Skill · 当前源码 v1.1.3 · [已发布 v1.1.3](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.3) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/product-requirements-v1.1.3.zip) · [查看技能](skills/product-requirements/SKILL.md)
 
 客户说“断线后把温度显示成零”，产品团队真正要解决的，可能是值班人员把过期读数当成了当前值。这个技能帮助团队查清现场问题，核实已有能力和竞品做法，决定哪些值得进入标准产品，再把决定写成研发、测试和运维能共同验收的场景。
 
@@ -44,8 +44,8 @@
 先检查用户目录和当前项目，已有同名技能就跳过并报告版本，不覆盖个人修改。
 安装完整目录，完成后核对技能名称、版本、路径和加载状态，不修改业务项目。
 
-https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements
-https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf
+https://github.com/wqliceman/product-requirements/tree/v1.1.3/skills/product-requirements
+https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-perf
 ```
 
 ### 用 npx 安装
@@ -53,8 +53,8 @@ https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-per
 适合首次安装。在终端运行需要的那一行，两行都执行就装齐。命令使用 [Skills CLI](https://github.com/vercel-labs/skills)，`-g` 安装到当前用户，`-a codex` 指定 Codex，`-y` 自动确认。**已有同名目录或个人修改时请跳过该行。** Windows 若限制 `npx.ps1`，可将行首改成 `npx.cmd`。
 
 ```sh
-npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements -g -a codex -y
-npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.3/skills/product-requirements -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-perf -g -a codex -y
 ```
 
 ### PowerShell 在线安装
@@ -63,8 +63,8 @@ npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0
 
 ```powershell
 $packages = @(
-    @{ Name = 'product-requirements'; Tag = 'v1.1.0'; SHA256 = '851c34cf931b838e361a175d6e29d70ee06224cc5d73785e63adfb831d740c24' }
-    @{ Name = 'code-review-perf'; Tag = 'v1.0.1'; SHA256 = '2f1926de61d47d345255b12e2472d113becf6714f3b6f3414911a3a0b7b9dded' }
+    @{ Name = 'product-requirements'; Tag = 'v1.1.3'; SHA256 = '4e5aaeea0a70c2729296cc0a3af071cdf3bc7e8ecc434446b2d8dd2cce1a03ab' }
+    @{ Name = 'code-review-perf'; Tag = 'v1.0.4'; SHA256 = '4eadbde091d66c0117e2c049784b7066faab40502a2603c91f0b2cd6b899d44a' }
 )
 $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME\.codex" }
@@ -93,7 +93,7 @@ foreach ($pkg in $packages) {
   set -eu
   dest="$HOME/.agents/skills"
   tmp=$(mktemp -d)
-  for item in product-requirements:v1.1.0 code-review-perf:v1.0.1; do
+  for item in product-requirements:v1.1.3 code-review-perf:v1.0.4; do
     name=${item%:*}
     tag=${item#*:}
     if [ -e "$dest/$name" ] || [ -L "$dest/$name" ] || [ -e "${CODEX_HOME:-$HOME/.codex}/skills/$name" ]; then
@@ -115,8 +115,8 @@ foreach ($pkg in $packages) {
 
 | 技能 | 发行包 | 校验文件 |
 | --- | --- | --- |
-| 需求分析 | [product-requirements-v1.1.0.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/SHA256SUMS) |
-| 代码评审 | [code-review-perf-v1.0.1.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.1/code-review-perf-v1.0.1.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.1/SHA256SUMS) |
+| 需求分析 | [product-requirements-v1.1.3.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/product-requirements-v1.1.3.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/SHA256SUMS) |
+| 代码评审 | [code-review-perf-v1.0.4.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.4/code-review-perf-v1.0.4.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.4/SHA256SUMS) |
 
 在 Windows 上进入对应文件夹，运行以下命令。每个文件夹内只放一个发行包和它的校验文件。升级时将最后一行改为 `& "$folder\install.ps1" -Update`。
 
@@ -152,7 +152,7 @@ Expand-Archive -LiteralPath $zip.FullName -DestinationPath $folder -ErrorAction 
 
 ```text
 只读检查 product-requirements 和 code-review-perf 的实际加载路径、是否重复和 SKILL.md 中的 metadata.version。
-使用本页固定发行包时，期望版本分别为 1.1.0 和 1.0.1。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
+使用本页固定发行包时，期望版本分别为 1.1.3 和 1.0.4。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
 ```
 
 第一次使用可以试试下面的例子。
@@ -237,7 +237,7 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 
 ## 升级和回退
 
-已安装 v1.0.0 的电脑先核对个人修改。按[离线包说明](#下载离线包)校验目标版本并解压，在解压目录执行以下命令。只升级本技能时无需重新安装 `code-review-perf`。
+已安装旧版的电脑先核对个人修改。按[离线包说明](#下载离线包)校验目标版本并解压，在解压目录执行以下命令。只升级本技能时无需重新安装 `code-review-perf`。
 
 ```powershell
 .\install.ps1 -Update
@@ -246,6 +246,8 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 [安装脚本](install.ps1) 首次安装到 `~/.agents/skills/product-requirements`，升级时也识别 `$CODEX_HOME/skills`（默认 `~/.codex/skills`）。它会把原目录移入对应的 `skill-backups`，再整目录替换。脚本只更新用户级普通目录，项目安装或链接目录请按原方式维护。需要回退时，使用旧版解压目录执行同一命令，或将当前技能移出扫描目录后把备份恢复到原位置。
 
 ## 维护与复验
+
+当 `main` 上的 `skills/product-requirements/SKILL.md` 中 `metadata.version` 递增时，[发布工作流](.github/workflows/release.yml)会创建对应的 `vX.Y.Z` 标签和 [GitHub Release](https://github.com/wqliceman/product-requirements/releases/latest)，附完整离线包和 `SHA256SUMS`。同版本跳过，降级或标签指向其他提交时停止。本页的双技能安装示例固定到已核验的版本，后续可从 Release 选择新版。
 
 - [竞品对照与取舍](skills/product-requirements/references/decisions.md) · [长稳与存量兼容](skills/product-requirements/references/operations.md)
 - [需求与验收模板](skills/product-requirements/assets/requirements.md) · [评审交接单](skills/product-requirements/assets/review-handoff.md)
