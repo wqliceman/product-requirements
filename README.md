@@ -1,6 +1,6 @@
 # product-requirements
 
-**产品需求分析与研发决策** · 中文 Codex Skill · 当前源码 v1.1.2 · [已发布 v1.1.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
+**产品需求分析与研发决策** · 中文 Codex Skill · 当前源码 v1.1.3 · [已发布 v1.1.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
 
 客户说“断线后把温度显示成零”，产品团队真正要解决的，可能是值班人员把过期读数当成了当前值。这个技能帮助团队查清现场问题，核实已有能力和竞品做法，决定哪些值得进入标准产品，再把决定写成研发、测试和运维能共同验收的场景。
 
@@ -186,6 +186,11 @@ $product-requirements 只读评估下版范围。R-12 已要求升级失败后�
 
 ## 日常使用
 
+```text
+$product-requirements 沿用原需求编号，只读核对本轮交付计划。哪些已达到阶段目标，
+哪些还要补证或等产品决定？把下一轮试点和本轮必交项分开，给出评审交接内容。
+```
+
 **需求快评**　一次只回答一个决策，证据充分时允许保持现状。
 
 ```text
@@ -244,6 +249,6 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 
 - [竞品对照与取舍](skills/product-requirements/references/decisions.md) · [长稳与存量兼容](skills/product-requirements/references/operations.md)
 - [需求与验收模板](skills/product-requirements/assets/requirements.md) · [评审交接单](skills/product-requirements/assets/review-handoff.md)
-- [27 个行为场景](skills/product-requirements/evals/requirements-scenarios.json)可用于版本复验。在独立对话中只给技能和 prompt，再用 check 评估结果。场景清单本身不代表测试通过。
+- [31 个行为场景](skills/product-requirements/evals/requirements-scenarios.json)可用于版本复验。在独立对话中只给技能和 prompt，再用 check 评估结果。场景清单本身不代表测试通过。
 
 团队复盘时同时记录技能版本、产品提交号和验证环境。默认只分析，明确要求才写文件或实施。没有外部资料时标注未核实，未授权时不连接真实设备。
