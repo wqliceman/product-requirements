@@ -1,6 +1,6 @@
 # product-requirements
 
-**产品需求分析与研发决策** · 中文 Codex Skill · [v1.1.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
+**产品需求分析与研发决策** · 中文 Codex Skill · 当前源码 v1.1.1 · [已发布 v1.1.0](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.0) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) · [查看技能](skills/product-requirements/SKILL.md)
 
 客户说“断线后把温度显示成零”，产品团队真正要解决的，可能是值班人员把过期读数当成了当前值。这个技能帮助团队查清现场问题，核实已有能力和竞品做法，决定哪些值得进入标准产品，再把决定写成研发、测试和运维能共同验收的场景。
 
@@ -18,7 +18,11 @@
 
 **真实对照示例**　[配置保存成功，能否直接显示设备已生效？](skills/product-requirements/references/comparison.md) 用 AWS IoT Core 和 Azure IoT Hub 的官方文档拆解一条需求，给出四个验收反例和不适用条件。
 
+沿用周报和历史记录的原编号，分清原约定修复、补充验收和新增承诺。交接时写清确认终点、目标制品和仍受限的交付范围。
+
 ## 安装
+
+下列固定版本命令和校验值对应已发布的安装包。使用本地源码时，以 `skills/product-requirements/SKILL.md` 中的版本为准，核对本地修改后从仓库根目录执行 `.\install.ps1 -Update`。
 
 **新电脑推荐直接用 Codex 安装。** 两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
 
@@ -148,7 +152,7 @@ Expand-Archive -LiteralPath $zip.FullName -DestinationPath $folder -ErrorAction 
 
 ```text
 只读检查 product-requirements 和 code-review-perf 的实际加载路径、是否重复和 SKILL.md 中的 metadata.version。
-期望版本分别为 1.1.0 和 1.0.1。只装了一个就只核对该项，不安装、不更新、不修改文件。
+使用本页固定发行包时，期望版本分别为 1.1.0 和 1.0.1。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
 ```
 
 第一次使用可以试试下面的例子。
@@ -240,6 +244,6 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 
 - [竞品对照与取舍](skills/product-requirements/references/decisions.md) · [长稳与存量兼容](skills/product-requirements/references/operations.md)
 - [需求与验收模板](skills/product-requirements/assets/requirements.md) · [评审交接单](skills/product-requirements/assets/review-handoff.md)
-- [20 个行为场景](skills/product-requirements/evals/requirements-scenarios.json)可用于版本复验。在独立对话中只给技能和 prompt，再用 check 评估结果。场景清单本身不代表测试通过。
+- [24 个行为场景](skills/product-requirements/evals/requirements-scenarios.json)可用于版本复验。在独立对话中只给技能和 prompt，再用 check 评估结果。场景清单本身不代表测试通过。
 
 团队复盘时同时记录技能版本、产品提交号和验证环境。默认只分析，明确要求才写文件或实施。没有外部资料时标注未核实，未授权时不连接真实设备。
