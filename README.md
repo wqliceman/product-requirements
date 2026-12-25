@@ -67,8 +67,8 @@ Windows 上也可手动安装 WorkBuddy 专用包。解压到 `%USERPROFILE%\.wo
 先检查用户目录和当前项目，已有同名技能就跳过并报告版本，不覆盖个人修改。
 安装完整目录，完成后核对技能名称、版本、路径和加载状态，不修改业务项目。
 
-https://github.com/wqliceman/product-requirements/tree/v1.1.3/skills/product-requirements
-https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-perf
+https://github.com/wqliceman/product-requirements/tree/v1.1.4/skills/product-requirements
+https://github.com/wqliceman/code-review-perf/tree/v1.0.5/skills/code-review-perf
 ```
 
 ### 用 npx 安装
@@ -76,8 +76,8 @@ https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-per
 适合首次安装。在终端运行需要的那一行，两行都执行就装齐。命令使用 [Skills CLI](https://github.com/vercel-labs/skills)，`-g` 安装到当前用户，`-a codex` 指定 Codex，`-y` 自动确认。**已有同名目录或个人修改时请跳过该行。** Windows 若限制 `npx.ps1`，可将行首改成 `npx.cmd`。
 
 ```sh
-npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.3/skills/product-requirements -g -a codex -y
-npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-perf -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.4/skills/product-requirements -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.5/skills/code-review-perf -g -a codex -y
 ```
 
 ### PowerShell 在线安装
@@ -86,8 +86,8 @@ npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0
 
 ```powershell
 $packages = @(
-    @{ Name = 'product-requirements'; Tag = 'v1.1.3'; SHA256 = '4e5aaeea0a70c2729296cc0a3af071cdf3bc7e8ecc434446b2d8dd2cce1a03ab' }
-    @{ Name = 'code-review-perf'; Tag = 'v1.0.4'; SHA256 = '4eadbde091d66c0117e2c049784b7066faab40502a2603c91f0b2cd6b899d44a' }
+    @{ Name = 'product-requirements'; Tag = 'v1.1.4'; SHA256 = 'f9232ced7606ceee8cc30f8deb64003f6a68ecf5c120c835ec624e9917a1d1ac' }
+    @{ Name = 'code-review-perf'; Tag = 'v1.0.5'; SHA256 = '452e918b3bb650895e3b98b41c05c4e0772524b3e93d4efa4fcc8cb837c735bc' }
 )
 $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME\.codex" }
@@ -116,7 +116,7 @@ foreach ($pkg in $packages) {
   set -eu
   dest="$HOME/.agents/skills"
   tmp=$(mktemp -d)
-  for item in product-requirements:v1.1.3 code-review-perf:v1.0.4; do
+  for item in product-requirements:v1.1.4 code-review-perf:v1.0.5; do
     name=${item%:*}
     tag=${item#*:}
     if [ -e "$dest/$name" ] || [ -L "$dest/$name" ] || [ -e "${CODEX_HOME:-$HOME/.codex}/skills/$name" ]; then
@@ -138,8 +138,8 @@ foreach ($pkg in $packages) {
 
 | 技能 | 发行包 | 校验文件 |
 | --- | --- | --- |
-| 需求分析 | [product-requirements-v1.1.3.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/product-requirements-v1.1.3.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/SHA256SUMS) |
-| 代码评审 | [code-review-perf-v1.0.4.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.4/code-review-perf-v1.0.4.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.4/SHA256SUMS) |
+| 需求分析 | [product-requirements-v1.1.4.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.4/product-requirements-v1.1.4.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.4/SHA256SUMS) |
+| 代码评审 | [code-review-perf-v1.0.5.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.5/code-review-perf-v1.0.5.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.5/SHA256SUMS) |
 
 在 Windows 上进入对应文件夹，运行以下命令。每个文件夹内只放一个发行包和它的校验文件。升级时将最后一行改为 `& "$folder\install.ps1" -Update`。
 
@@ -175,7 +175,7 @@ Expand-Archive -LiteralPath $zip.FullName -DestinationPath $folder -ErrorAction 
 
 ```text
 只读检查 product-requirements 和 code-review-perf 的实际加载路径、是否重复和 SKILL.md 中的 metadata.version。
-使用本页固定发行包时，期望版本分别为 1.1.3 和 1.0.4。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
+使用本页固定发行包时，期望版本分别为 1.1.4 和 1.0.5。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
 ```
 
 第一次使用可以试试下面的例子。
