@@ -1,6 +1,6 @@
 # product-requirements
 
-**产品需求分析与研发决策** · 中文 Codex Skill · 当前源码 v1.1.3 · [已发布 v1.1.3](https://github.com/wqliceman/product-requirements/releases/tag/v1.1.3) · [下载离线包](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/product-requirements-v1.1.3.zip) · [查看技能](skills/product-requirements/SKILL.md)
+**产品需求分析与研发决策** · Product Requirements · 当前源码 v1.1.4 · [最新发行版](https://github.com/wqliceman/product-requirements/releases/latest) · [查看技能](skills/product-requirements/SKILL.md)
 
 客户说“断线后把温度显示成零”，产品团队真正要解决的，可能是值班人员把过期读数当成了当前值。这个技能帮助团队查清现场问题，核实已有能力和竞品做法，决定哪些值得进入标准产品，再把决定写成研发、测试和运维能共同验收的场景。
 
@@ -22,9 +22,32 @@
 
 ## 安装
 
+### WorkBuddy 和其他客户端
+
+同一个客户端只装一份。先在「已安装」中查找 `product-requirements` 或「产品需求分析与研发决策」，已有个人修改时先备份。两个包使用相同的参考文档、模板和复验场景，无需运行安装脚本。
+
+| 客户端 | 下载最新版 | 安装步骤 |
+| --- | --- | --- |
+| WorkBuddy 桌面端 | [product-requirements-workbuddy.zip](https://github.com/wqliceman/product-requirements/releases/latest/download/product-requirements-workbuddy.zip) | 在「专家·技能·连接器」→「技能」→「添加技能」→「上传技能」选择 ZIP，在「已安装」中确认已启用。 |
+| Codex 及其他支持 Agent Skills 的客户端 | [product-requirements.zip](https://github.com/wqliceman/product-requirements/releases/latest/download/product-requirements.zip) | 解压后将 `product-requirements` 整个文件夹放入客户端的用户技能目录。Codex 可用 `~/.agents/skills/`。 |
+
+Windows 上也可手动安装 WorkBuddy 专用包。解压到 `%USERPROFILE%\.workbuddy\skills\`，确认入口为 `product-requirements\SKILL.md`，打开已安装列表核对。界面导入和手动解压任选其一。
+
+新建对话，选择技能或直接发送下面的问题。下文示例中的 `$` 前缀是 Codex 的调用方式，其他客户端可直接点名技能。
+
+```text
+请用 product-requirements，参考 references/operations.md。任务已关闭，收货人却说没收到。先给我两条只读核实办法，别改文件。
+```
+
+应区分任务关闭与实际签收，说明怎样用同一笔业务记录核对凭证。 若资料无法读取，请检查目录是否多套了一层。可从[同一发行页](https://github.com/wqliceman/product-requirements/releases/latest)下载 `SHA256SUMS`，用 `Get-FileHash 文件名 -Algorithm SHA256` 核对对应行。不要把源码包或带版本号的脚本安装包上传到 WorkBuddy。
+
+[WorkBuddy 安装说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Agent Skills 规范](https://agentskills.io/specification)
+
+### Codex 双技能固定版本安装
+
 下列固定版本命令和校验值对应已发布的安装包。使用本地源码时，以 `skills/product-requirements/SKILL.md` 中的版本为准，核对本地修改后从仓库根目录执行 `.\install.ps1 -Update`。
 
-**新电脑推荐直接用 Codex 安装。** 两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
+两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
 
 | 使用场景 | 安装方法 |
 | --- | --- |
@@ -247,7 +270,7 @@ $code-review-perf 只读评审当前工作区的配置导入实现。按 R6 检�
 
 ## 维护与复验
 
-当 `main` 上的 `skills/product-requirements/SKILL.md` 中 `metadata.version` 递增时，[发布工作流](.github/workflows/release.yml)会创建对应的 `vX.Y.Z` 标签和 [GitHub Release](https://github.com/wqliceman/product-requirements/releases/latest)，附完整离线包和 `SHA256SUMS`。同版本跳过，降级或标签指向其他提交时停止。本页的双技能安装示例固定到已核验的版本，后续可从 Release 选择新版。
+当 `main` 上的 `skills/product-requirements/SKILL.md` 中 `metadata.version` 递增时，[发布工作流](.github/workflows/release.yml)会创建对应的 `vX.Y.Z` 标签和 [GitHub Release](https://github.com/wqliceman/product-requirements/releases/latest)，附原有带版本号的离线包、通用包、WorkBuddy 专用包和 `SHA256SUMS`。同版本跳过，降级或标签指向其他提交时停止。本页的双技能安装示例固定到已核验的版本，后续可从 Release 选择新版。
 
 - [竞品对照与取舍](skills/product-requirements/references/decisions.md) · [长稳与存量兼容](skills/product-requirements/references/operations.md)
 - [需求与验收模板](skills/product-requirements/assets/requirements.md) · [评审交接单](skills/product-requirements/assets/review-handoff.md)
